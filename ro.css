@@ -1,0 +1,151 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    font-family: "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+    background-color: #000;
+    user-select: none;
+}
+#ui-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+#job-indicator {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: rgba(0,0,0,0.6);
+    color: white;
+    padding: 10px;
+    border-radius: 5px;
+    font-size: 14px;
+    pointer-events: auto;
+}
+.key-hint { color: #ffff00; font-weight: bold; }
+
+/* 經典對話框 (移除輸入框) */
+#dialogue-box {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 150px;
+    background: rgba(255, 255, 255, 0.95);
+    border: 2px solid #6b4c3a;
+    border-radius: 5px;
+    padding: 15px;
+    display: none;
+    pointer-events: auto;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    z-index: 100;
+    flex-direction: column;
+}
+#dialogue-name { font-weight: bold; color: #8b0000; margin-bottom: 5px; font-size: 16px; }
+#dialogue-text { font-size: 14px; line-height: 1.5; color: #333; flex-grow: 1; white-space: pre-wrap; }
+
+#dialogue-next {
+    position: absolute; bottom: 10px; right: 10px; 
+    background: #6b4c3a; color: white;
+    border: none; padding: 5px 15px; cursor: pointer; font-size: 12px; border-radius: 3px;
+}
+#dialogue-next:hover { background: #8b6552; }
+
+/* 傷害數字 */
+.damage-number {
+    position: absolute;
+    color: #ff0000;
+    font-weight: bold;
+    font-size: 24px;
+    text-shadow: 1px 1px 0 #fff, -1px -1px 0 #fff, 1px -1px 0 #fff, -1px 1px 0 #fff;
+    pointer-events: none;
+    font-family: 'Arial Black', sans-serif;
+    z-index: 50;
+    animation: fadeOutFloat 1.0s forwards; 
+    transform: translate(-50%, 0); 
+    will-change: top, left, opacity;
+}
+.damage-number.combo {
+    color: #ffff00; font-size: 36px; text-shadow: 2px 2px 0 #000; z-index: 60;
+    animation: popScale 0.3s ease-out; 
+}
+.damage-number.magic { color: #00ffff; text-shadow: 0 0 5px blue; }
+
+.name-tag {
+    position: absolute;
+    background: rgba(0, 0, 0, 0.5);
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+    pointer-events: none;
+    transform: translate(-50%, -100%);
+    white-space: nowrap;
+}
+.name-tag.enemy { background: rgba(139, 0, 0, 0.6); }
+.name-tag.npc { background: rgba(0, 100, 0, 0.6); }
+.name-tag.portal { background: rgba(0, 0, 255, 0.6); color: #aff; }
+
+@keyframes fadeOutFloat {
+    0% { opacity: 1; margin-top: 0; transform: translate(-50%, 0) scale(1); }
+    100% { opacity: 0; margin-top: -50px; transform: translate(-50%, 0) scale(1.2); } 
+}
+@keyframes popScale {
+    0% { transform: translate(-50%, 0) scale(1.5); }
+    50% { transform: translate(-50%, 0) scale(1.8); }
+    100% { transform: translate(-50%, 0) scale(1.5); }
+}
+
+#skill-bar {
+    position: absolute; bottom: 100px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 10px; pointer-events: auto;
+}
+
+.skill-slot {
+    width: 50px; height: 50px; background: rgba(0,0,0,0.6); border: 2px solid #888; color: white;
+    display: flex; justify-content: center; align-items: center; font-size: 20px; font-weight: bold;
+    position: relative; cursor: pointer;
+}
+.skill-slot.active { border-color: #ffff00; box-shadow: 0 0 10px #ffff00; }
+.skill-label { font-size: 10px; position: absolute; bottom: 2px; width: 100%; text-align: center; }
+
+.skill-name-display {
+    position: absolute; top: -40px; width: 200px; left: 50%; transform: translateX(-50%);
+    text-align: center; background: rgba(0,0,0,0.8); color: #ffff00; padding: 5px;
+    border-radius: 4px; font-size: 14px; display: none; pointer-events: none;
+}
+
+/* 地圖名稱顯示 */
+#map-name {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 48px;
+    color: white;
+    font-weight: bold;
+    text-shadow: 0 0 10px black;
+    pointer-events: none;
+    opacity: 0;
+    animation: mapNameFade 3s forwards;
+    z-index: 200;
+}
+
+@keyframes mapNameFade {
+    0% { opacity: 0; transform: translate(-50%, -40%) scale(0.8); }
+    20% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -60%) scale(1); }
+}
+
+#loading {
+    position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+    background: #fff; display: flex; justify-content: center; align-items: center;
+    z-index: 999; font-size: 24px; color: #666;
+}
+
+body.targeting { cursor: crosshair; }

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RO 仙境傳說 - 網頁復刻版 (地圖傳送)</title>
+    <link rel="stylesheet" href="ro.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+    <div id="loading">正在載入遊戲...</div>
+
+    <div id="ui-container">
+        <div id="map-name">普隆德拉</div>
+        
+        <div id="job-indicator">
+            目前職業: <span id="current-job-name" style="color:#ffaa00; font-weight:bold; font-size:16px;">騎士</span><br>
+            <span class="key-hint">[K]</span> 騎士 
+            <span class="key-hint">[A]</span> 弓箭手 
+            <span class="key-hint">[W]</span> 巫師
+        </div>
+
+        <div id="skill-bar">
+            <div class="skill-name-display" id="skill-indicator">請選擇目標...</div>
+            <div class="skill-slot" id="slot-1">1<span class="skill-label" id="label-1">狂擊</span></div>
+            <div class="skill-slot" id="slot-2">2<span class="skill-label" id="label-2">投擲</span></div>
+        </div>
+
+        <!-- 經典對話框 -->
+        <div id="dialogue-box">
+            <div id="dialogue-name">NPC</div>
+            <div id="dialogue-text">...</div>
+            <button id="dialogue-next">下一步 ▼</button>
+        </div>
+    </div>
+
+    <script src="ro.js"></script>
+</body>
+</html>
